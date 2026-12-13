@@ -15,14 +15,19 @@
 
   const { person, onClose }: Props = $props();
 
-  let name = $state(person.name);
+  let name = $state(person.name ?? '');
   let birthDate = $state(person.birthDate);
   let onlyForMe = $state(authManager.preferences.people?.updateStrategy !== PersonUpdateStrategy.Everyone);
 
   const onSubmit = async () => {
     await executeMutation(
       updatePersonMutation,
-      [{ id: person.id, personUpdateDto: { name, birthDate, userId: onlyForMe ? authManager.user.id : undefined } }],
+      [
+        {
+          id: person.id,
+          personUpdateDto: { name: name || null, birthDate, userId: onlyForMe ? authManager.user.id : undefined },
+        },
+      ],
       { onSuccess: onClose },
     );
   };
@@ -44,7 +49,8 @@
     <Field label={$t('date_of_birth')}>
       <DatePicker
         bind:value={
-          () => (birthDate ? DateTime.fromISO(birthDate) : undefined), (value) => (birthDate = value?.toISO() ?? null)
+          () => (birthDate ? DateTime.fromISO(birthDate) : undefined),
+          (value) => (birthDate = value?.toISODate() ?? null)
         }
         maxDate={DateTime.now()}
       />
