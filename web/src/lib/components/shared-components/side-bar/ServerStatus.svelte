@@ -35,7 +35,8 @@
       return;
     }
 
-    return { availableVersion, releaseUrl: `https://github.com/immich-app/immich/releases/tag/${availableVersion}` };
+    const repositoryUrl = info?.repositoryUrl || 'https://github.com/2-sa/immich';
+    return { availableVersion, releaseUrl: `${repositoryUrl}/releases/latest` };
   };
 
   const releaseInfo = $derived(getReleaseInfo(releaseManager.value));

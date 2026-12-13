@@ -73,7 +73,7 @@ export class ServerInfoRepository {
 
       const data = (await response.json()) as { tag_name: string; published_at: string };
       return {
-        version: data.tag_name,
+        version: data.tag_name.replace(/-fork\.\d+$/, ''),
         published_at: data.published_at,
       };
     } catch (error) {

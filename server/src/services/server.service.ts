@@ -48,10 +48,13 @@ export class ServerService extends BaseService {
     const licensed = await this.systemMetadataRepository.get(SystemMetadataKey.License);
 
     const repositoryUrl = buildMetadata.repositoryUrl || 'https://github.com/2-sa/immich';
+    const versionUrl = buildMetadata.sourceRef?.startsWith('v')
+      ? `${repositoryUrl}/releases/tag/${buildMetadata.sourceRef}`
+      : `${repositoryUrl}/releases/latest`;
 
     return {
       version,
-      versionUrl: `${repositoryUrl}/releases/tag/${version}`,
+      versionUrl,
       licensed: !!licensed,
       ...buildMetadata,
       ...buildVersions,
